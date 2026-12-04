@@ -33,9 +33,9 @@ function createFloatingItem(index) {
   floatingLayer.appendChild(item);
 }
 
-if (floatingLayer && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+/*if (floatingLayer && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   Array.from({ length: 11 }, (_, index) => createFloatingItem(index));
-}
+}*/
 
 const releaseCovers = document.querySelectorAll(".release-card > img");
 
