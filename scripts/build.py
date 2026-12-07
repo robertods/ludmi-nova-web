@@ -548,7 +548,7 @@ def build_release(release):
             f'<div><h3>{escape(song["title"])}</h3></div></a></article>'
             for song in tracks
         )
-        track_listing = f'<div class="cards">{track_cards}</div>'
+        track_listing = f'<div class="cards playlist-tracks">{track_cards}</div>'
     else:
         track_listing = list_links(tracks, track_url, ordered=True)
     content += f'<section class="detail-block"><h2>Canciones</h2>{track_listing}</section>'

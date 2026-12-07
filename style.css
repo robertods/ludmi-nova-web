@@ -9,6 +9,7 @@
   --line: #deccd9;
   --white: #fff;
   --radius: 1.25rem;
+  --detail-cover-size: clamp(7rem, 23vw, 17rem);
   --display: Georgia, 'Times New Roman', serif;
   font: 100%/1.6 system-ui, sans-serif;
 }
@@ -92,6 +93,7 @@ main { min-height: 60vh; padding-block: 2rem 5rem; }
 .discovery { padding: clamp(1.35rem, 4vw, 2.5rem); background: #f3e3fb; border: 1px solid var(--line); border-radius: var(--radius); }
 
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.cards.playlist-tracks { grid-template-columns: repeat(auto-fit, min(100%, calc(var(--detail-cover-size) + 2px))); }
 .card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
 .card > a { display: block; color: var(--ink); text-decoration: none; border-radius: inherit; }
 .card > a:hover :is(h2, h3) { text-decoration: underline; text-underline-offset: .18em; }
@@ -116,7 +118,7 @@ main { min-height: 60vh; padding-block: 2rem 5rem; }
 .song-directory span { color: var(--muted); text-align: end; font-size: .9rem; }
 
 .detail-head { display: flex; align-items: center; gap: clamp(1rem, 4vw, 3rem); margin-bottom: 1rem; }
-.detail-cover { width: clamp(7rem, 23vw, 17rem); aspect-ratio: 1; object-fit: cover; border-radius: var(--radius); }
+.detail-cover { width: var(--detail-cover-size); aspect-ratio: 1; object-fit: cover; border-radius: var(--radius); }
 .detail-block { margin-top: 2.5rem; }
 .detail-block h2 { margin-bottom: 1rem; }
 .detail-block audio { width: min(28rem, 100%); }
