@@ -132,7 +132,19 @@ main { min-height: 60vh; padding-block: 2rem 5rem; }
 
 @media (max-width: 50rem) {
   .header-inner { align-items: flex-start; flex-direction: column; gap: .35rem; }
-  .header-inner nav { margin-left: -.65rem; }
+  .header-inner nav {
+    width: 100%;
+    flex-wrap: nowrap;
+    gap: .15rem;
+    overflow-x: auto;
+    padding: 4px;
+  }
+  .header-inner nav a {
+    flex: 0 0 auto;
+    padding-inline: .35rem;
+    font-size: .875rem;
+    white-space: nowrap;
+  }
   .hero { grid-template-columns: 1fr; grid-template-areas: 'portrait' 'copy'; min-height: 0; }
   .hero-portrait { aspect-ratio: 16 / 10; height: auto; object-position: center 35%; }
   .hero-copy { padding: 1.75rem; }
