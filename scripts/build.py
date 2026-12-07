@@ -541,7 +541,17 @@ def build_release(release):
     content += definition_list(info)
     content += listening_status(release)
     content += detail_platforms(release)
-    content += f'<section class="detail-block"><h2>Canciones</h2>{list_links(tracks, track_url, ordered=True)}</section>'
+    if release["id"] == "llega-navidad":
+        track_cards = "".join(
+            f'<article class="card"><a href="{track_url(song)}">'
+            f'{image(song.get("cover") or release["cover"], "")}'
+            f'<div><h3>{escape(song["title"])}</h3></div></a></article>'
+            for song in tracks
+        )
+        track_listing = f'<div class="cards">{track_cards}</div>'
+    else:
+        track_listing = list_links(tracks, track_url, ordered=True)
+    content += f'<section class="detail-block"><h2>Canciones</h2>{track_listing}</section>'
     album = {
         "@type": "MusicPlaylist" if release["type"] == "Playlist" else "MusicAlbum",
         **entity(path, "lanzamiento"), "name": title, "url": absolute(path),
