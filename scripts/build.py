@@ -601,10 +601,20 @@ def build_about():
     closing = escape(ARTIST.get("biographyClosing", ""))
     closing = re.sub(r"\bsupernovas\b", r"<strong>\g<0></strong>", closing)
     closing_paragraph = f'<p class="bio-closing">{closing}</p>' if closing else ""
+    facts = [
+        (key, escape(value) + (' <span class="bio-favorite-color" aria-hidden="true"></span>'
+                               if key == "Color favorito" else ""))
+        for key, value in ARTIST["facts"].items()
+    ]
     page(BIO, "Biografía", bio, intro("Biografía", bio, NAME) + f"""
 <div class="bio-layout">
-  <div class="prose">{paragraphs(ARTIST["biography"], emphasis=True)}{closing_paragraph}</div>
-  <aside>{image(ARTIST.get("bioPortrait", ARTIST["portrait"]), f"{NAME} con un gato blanco", "bio-portrait")}{definition_list((key, escape(value)) for key, value in ARTIST["facts"].items())}</aside>
+  <div class="prose">
+    {paragraphs(ARTIST["biography"], emphasis=True)}
+    {closing_paragraph}
+    <p>{escape(ARTIST["biographySignoff"])}</p>
+    <p><strong>{escape(ARTIST["biographySignature"])}</strong></p>
+  </div>
+  <aside>{image(ARTIST.get("bioPortrait", ARTIST["portrait"]), f"{NAME} con un gato blanco", "bio-portrait")}{definition_list(facts)}</aside>
 </div>""", page_type="AboutPage")
     languages = sorted({TAXONOMY["languages"][value] for song in SONGS.values() for value in song["languages"]})
     official = [

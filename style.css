@@ -132,9 +132,10 @@ main { min-height: 60vh; padding-block: 2rem 5rem; }
 .facets h3, .selections h3 { margin-bottom: .75rem; }
 .bio-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 2rem; }
 .bio-portrait { width: 100%; height: auto; border-radius: var(--radius); }
+.bio-favorite-color { display: inline-block; width: 1.2em; height: 1.2em; border-radius: .2em; background: #DE3163; }
 .prose { max-width: 64ch; }
 .bio-closing {
-  color: #b50069;
+  color: #DE3163;
   font-size: 1.5rem;
   font-style: italic;
 }
