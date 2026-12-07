@@ -27,7 +27,7 @@ DISCOGRAPHY = "/pages/discografia/"
 LYRICS = "/letras.html"
 BIO = "/pages/biografia/"
 NAV = {"/": "Inicio", DISCOGRAPHY: "Discografía", LYRICS: "Letras",
-       EXPLORE: "Explorar música", BIO: "Biografía"}
+       EXPLORE: "Explorar", BIO: "Ludmi"}
 PAGES = {}
 ASSET_VERSION = {name: sha256((ROOT / name).read_bytes()).hexdigest()[:12]
                  for name in ("app.js", "style.css")}
