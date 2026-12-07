@@ -92,6 +92,10 @@ def validate():
         resource(ARTIST[key])
     if ARTIST.get("bioPortrait"):
         resource(ARTIST["bioPortrait"])
+    for label, url in ARTIST.get("socialLinks", {}).items():
+        resource(f"/images/social/{label.lower()}.svg")
+        if urlsplit(url).scheme != "https" or not urlsplit(url).hostname:
+            raise ValueError(f"Enlace de red social inválido: {url}")
     fragments = set()
     for record in [ARTIST, *SONGS.values(), *RELEASES.values()]:
         for key in ("cover", "fullCover", "audio"):
@@ -251,13 +255,26 @@ def page(path, title, description, content, active=None, crumbs=(), nodes=(),
 {breadcrumb}
 {content}
 </main>
-<footer class="site-footer"><div class="shell footer-inner">
+<footer class="site-footer">{social_links()}<div class="shell footer-inner">
   <a href="/" class="brand">{escape(NAME)}</a>
   {link(OFFICIAL, "Información oficial")}
 </div></footer>
 </body>
 </html>
 """)
+
+
+def social_links():
+    links = ARTIST.get("socialLinks", {})
+    if not links:
+        return ""
+    icons = "".join(
+        f'<a href="{escape(url)}" target="_blank" rel="noopener">'
+        f'<img src="/images/social/{escape(label.lower())}.svg" '
+        f'alt="{escape(label)}" width="24" height="24"></a>'
+        for label, url in links.items()
+    )
+    return f'\n<nav class="shell footer-social" aria-label="Redes sociales">{icons}</nav>\n'
 
 
 def listening_status(release):
@@ -581,9 +598,12 @@ def build_explore():
 
 def build_about():
     bio = f'La historia de {NAME}, sus gustos y su vínculo con la música.'
+    closing = escape(ARTIST.get("biographyClosing", ""))
+    closing = re.sub(r"\bsupernovas\b", r"<strong>\g<0></strong>", closing)
+    closing_paragraph = f'<p class="bio-closing">{closing}</p>' if closing else ""
     page(BIO, "Biografía", bio, intro("Biografía", bio, NAME) + f"""
 <div class="bio-layout">
-  <div class="prose">{paragraphs(ARTIST["biography"], emphasis=True)}</div>
+  <div class="prose">{paragraphs(ARTIST["biography"], emphasis=True)}{closing_paragraph}</div>
   <aside>{image(ARTIST.get("bioPortrait", ARTIST["portrait"]), f"{NAME} con un gato blanco", "bio-portrait")}{definition_list((key, escape(value)) for key, value in ARTIST["facts"].items())}</aside>
 </div>""", page_type="AboutPage")
     languages = sorted({TAXONOMY["languages"][value] for song in SONGS.values() for value in song["languages"]})

@@ -18,6 +18,12 @@
       "Apple Music": "https://music.apple.com/us/artist/ludmi-nova/6817929534",
       "YouTube Music": "https://music.youtube.com/channel/UCxkESrXqK8tynkrMWb6VQ-g"
     },
+    "socialLinks": {
+      "YouTube": "https://www.youtube.com/@LudmiNova",
+      "Musixmatch": "https://www.musixmatch.com/es/artista/Ludmi-Nova",
+      "Instagram": "https://www.instagram.com/ludmi.nova",
+      "TikTok": "https://www.tiktok.com/@ludmi.nova"
+    },
     "biography": [
       "Ludmi Nova es el nombre artístico de Ludmila Antonova, cantautora pop nacida un 5 de octubre en Montreal, Canadá. Es hija de Aleksandr Antonov, de origen ruso, y Marina Valentini, argentina de ascendencia italiana. Vivió en Montreal hasta los 10 años y, entre los 10 y los 14, en Ciudad de México. Luego pasó tres años en Barcelona, España, hasta que a los 17 se instaló en Buenos Aires, Argentina, donde vive actualmente.",
       "Sus primeros escenarios fueron las calles de Buenos Aires, donde comenzó a cantar para reunir el dinero necesario para grabar sus propias canciones. Lo que empezó como una manera de financiar su música terminó convirtiéndose en una experiencia que le permitió ganar confianza y descubrir la alegría de cantar frente a desconocidos. Poco a poco, aquellas canciones fueron tomando forma hasta convertirse en *Saturno*, su primer álbum de estudio.",
@@ -26,6 +32,7 @@
       "Le gustan los vestidos, los moños, los perfumes, las flores y arreglarse incluso cuando no tiene ningún lugar especial al que ir. Tiene un gato blanco llamado Nube, que considera suyo aunque Nube probablemente tenga otra opinión.",
       "Su planeta favorito es Saturno. No sabe demasiado de astronomía, pero sostiene que eso es completamente irrelevante."
     ],
+    "biographyClosing": "Gracias por visitarme mis supernovas!",
     "facts": {
       "Signo": "Libra ♎️",
       "Altura": "1,58 m",
@@ -121,13 +128,13 @@
       "id": "llega-navidad",
       "title": "Llega Navidad",
       "type": "Playlist",
-      "cover": "/images/covers/llega-navidad.jpg",
+      "cover": "/images/covers/llega-navidad-playlist.jpg",
       "tracks": [
         "llega-navidad",
         "jingle-bells",
         "silent-night"
       ],
-      "fullCover": "/covers/llega-navidad.jpg",
+      "fullCover": "/covers/llega-navidad-playlist.jpg",
       "platforms": {
         "YouTube": "https://youtube.com/playlist?list=PLC4OzHt6SG4Y&si=Mf1JlYqUgD1SJETT"
       }
@@ -975,7 +982,7 @@
         "es"
       ],
       "legacyFragment": "llega-navidad-llega-navidad",
-      "cover": "/images/covers/llega-navidad.jpg",
+      "cover": "/images/covers/llega-navidad-song.jpg",
       "description": "Luces, música y una celebración compartida marcan el clima festivo de la letra.",
       "themes": [
         "Navidad"
@@ -990,7 +997,8 @@
       ],
       "subgenres": [
         "Pop orquestal"
-      ]
+      ],
+      "fullCover": "/covers/llega-navidad-song.jpg"
     },
     {
       "id": "jingle-bells",
@@ -1020,7 +1028,9 @@
         "Festiva",
         "Enérgica",
         "Bailable"
-      ]
+      ],
+      "cover": "/images/covers/jingle-bells.jpg",
+      "fullCover": "/covers/jingle-bells.jpg"
     },
     {
       "id": "silent-night",
@@ -1048,7 +1058,9 @@
       "moods": [
         "Serena",
         "Contemplativa"
-      ]
+      ],
+      "cover": "/images/covers/silent-night.jpg",
+      "fullCover": "/covers/silent-night.jpg"
     }
   ],
   "categories": [

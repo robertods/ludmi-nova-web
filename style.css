@@ -46,6 +46,10 @@ p + p { margin-top: 1rem; }
 .header-inner nav a:is(:hover, [aria-current]) { color: var(--ink); background: var(--rose); }
 main { min-height: 60vh; padding-block: 2rem 5rem; }
 .site-footer { padding-block: 1.6rem; border-top: 1px solid var(--line); }
+.footer-social { display: flex; flex-wrap: wrap; justify-content: center; gap: .65rem; margin-bottom: 1rem; }
+.footer-social a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--line); border-radius: 50%; background: var(--white); }
+.footer-social a:hover { background: var(--rose); }
+.footer-social img { width: 1.5rem; height: 1.5rem; object-fit: contain; }
 
 .hero {
   display: grid;
@@ -129,6 +133,11 @@ main { min-height: 60vh; padding-block: 2rem 5rem; }
 .bio-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 2rem; }
 .bio-portrait { width: 100%; height: auto; border-radius: var(--radius); }
 .prose { max-width: 64ch; }
+.bio-closing {
+  color: #b50069;
+  font-size: 1.5rem;
+  font-style: italic;
+}
 
 @media (max-width: 50rem) {
   .header-inner { align-items: flex-start; flex-direction: column; gap: .35rem; }
